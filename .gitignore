@@ -1,0 +1,15 @@
+# Runtime output and local environments (the complete Release archive preserves existing files).
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+dataset/
+third_party/
+installers/*.zip
+installers/*.exe
+*.log
+# Never publish signing private keys.
+*.pfx
+*.p12
+*.key

@@ -1,0 +1,276 @@
+{
+  "archived_on": "2026-10-25",
+  "scope": "Installers, runtime files and exported test driver present at archive time",
+  "files": [
+    {
+      "path": "installers/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows.zip",
+      "bytes": 119718464,
+      "sha256": "3d80c36efcff55ceb85b9d3b1976f7c1d230a9132ba99bb421fd697f33d8849f"
+    },
+    {
+      "path": "installers/orbbec_pid060f_fix/amd64/obdrv4.sys",
+      "bytes": 61568,
+      "sha256": "552ee1bd9cbbee5fec8cf4d801ec8ad2e265789d887cf15d64396f4b02b0fdfe"
+    },
+    {
+      "path": "installers/orbbec_pid060f_fix/Codex-Orbbec-PID060F-Test-Driver.cer",
+      "bytes": 810,
+      "sha256": "8769ddb8d5b0ee12bf14060e786edbbe62e2eef6d853e01dc622930f318e292a"
+    },
+    {
+      "path": "installers/orbbec_pid060f_fix/obdrv4-test.cat",
+      "bytes": 2028,
+      "sha256": "dcf94600977ff390a73d00a13031d73816d430d919eb00ff150890443180ac34"
+    },
+    {
+      "path": "installers/orbbec_pid060f_fix/obdrv4.inf",
+      "bytes": 16764,
+      "sha256": "7ec45d9f8da5bb0d11d20b5738baf8c5561230cd3085f6151cd6277da19d545b"
+    },
+    {
+      "path": "installers/orbbec_pid060f_fix/obdrv4.sys",
+      "bytes": 61568,
+      "sha256": "552ee1bd9cbbee5fec8cf4d801ec8ad2e265789d887cf15d64396f4b02b0fdfe"
+    },
+    {
+      "path": "installers/README.md",
+      "bytes": 1698,
+      "sha256": "9541f1b89ecfed9b921c82ba11e1144057c98647c679e80cd45bd7095388df7e"
+    },
+    {
+      "path": "installers/SensorDriver_V4.3.0.22.exe",
+      "bytes": 4438960,
+      "sha256": "45eac15bca9428a944258b784443d96a23368ed56bfba346eff3536e8c94e146"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/Android-Arm/OniPlatformAndroid-Arm.h",
+      "bytes": 2289,
+      "sha256": "1ec4d9e46f8d4f967e2381097379d483e8f631631301fda776219db6f958cdb7"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/Driver/OniDriverAPI.h",
+      "bytes": 20664,
+      "sha256": "daf4d85ea15286f5d1a5eef0be5e126046682e818e1364f30ee2f2cdf9bf6961"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/Driver/OniDriverTypes.h",
+      "bytes": 2689,
+      "sha256": "e3ac803bd6b578dfda46ca5b736c1d1d6cd9613f248f4605c620bd13dfb8cdc5"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/KinectProperties.h",
+      "bytes": 4384,
+      "sha256": "d7cf825f292b438171a563aad3d68e047895cabe4c9a7233a160c3c0ba2b267f"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/Linux-Arm/OniPlatformLinux-Arm.h",
+      "bytes": 2133,
+      "sha256": "05a49ab1564bc4c00d20f046d6563c3f848a8760f4e0c908f0b3ec31ce7c644a"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/Linux-x86/OniPlatformLinux-x86.h",
+      "bytes": 4667,
+      "sha256": "b473ad9cd079114bfeeb67524eb423e8279c0c9832992e66d8df2a5c8cb68ec3"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/MacOSX/OniPlatformMacOSX.h",
+      "bytes": 2577,
+      "sha256": "c1f4cbbad665aa62272ccf11b59bf18f9e289793bec5d26fb47b8d7d143fc2bf"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniCAPI.h",
+      "bytes": 14419,
+      "sha256": "45523fa19e476fd49917b7ed6e006981abd013597234f314fd435a34b0a65413"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniCEnums.h",
+      "bytes": 4760,
+      "sha256": "83a71fe9ed454b52e5ff6fd5abefe655c92192d33d7050bb2a3784bba06f0cac"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniCProperties.h",
+      "bytes": 3311,
+      "sha256": "7837d2f4f75d907d3cd39d1a2207bdcf1aa9da4295b58090941b8b77673fb526"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniCTypes.h",
+      "bytes": 7404,
+      "sha256": "275de00fb41a970f2a991ceae5d6bac5bb2eaf118d8e37685cb6aea98508b268"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniEnums.h",
+      "bytes": 4728,
+      "sha256": "7e4d6287afed754161319ec0a4e65b8fd12c80148d2abfef73912fe2b56a9ac9"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniPlatform.h",
+      "bytes": 3184,
+      "sha256": "21eca2e27240e2baf89c6a0d1f60eb5131c1fb8c26c028feb9c432b48d2ca4e5"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniProperties.h",
+      "bytes": 3342,
+      "sha256": "39bd1da015878c8437fefe6e5f74cf542f1973eb3dce853d311424a9618a69d7"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniTest.h",
+      "bytes": 1988,
+      "sha256": "f5b7c41dbd6621a2f1a8881d58477ac5866d12d8672298e4d165a516a22a571e"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OniVersion.h",
+      "bytes": 2824,
+      "sha256": "af404a87a4dfc56b33bf4d068f6d64e49c277c63fda5ee0a70f0af88fc88259b"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/OpenNI.h",
+      "bytes": 98959,
+      "sha256": "6d1b1a9a40326575eb4e12da769f5a546c8373e826fb499775a918a14cf773e4"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/PrimeSense.h",
+      "bytes": 8429,
+      "sha256": "63b06cbf77653fe1d76a8f21320bcce7ed0bca4888946f8d7998d2921d39bffb"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/PS1080.h",
+      "bytes": 38865,
+      "sha256": "8a19f8aa0a3fdf8f5642d8358dcbaee3fbf2f030ebc1ac3715b78d2caa444c39"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/PSLink.h",
+      "bytes": 8088,
+      "sha256": "a33372320781c063f8289db20378d8a7b4e4eaf28f84ea1e85744f3e27c2080f"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/SonixCamera.h",
+      "bytes": 20807,
+      "sha256": "810402eb694fbe185d21360dfcc262fb14fcbc3c17efdeb315fbdb0108870b1c"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/util.h",
+      "bytes": 1193,
+      "sha256": "fe69cc8eef16900c5009ce2557ba5c06654083e4ba7762f296b10d89dd160c72"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/Include/Win32/OniPlatformWin32.h",
+      "bytes": 5838,
+      "sha256": "453d39d83119907a7abd413a7efecbf3e63f35f26b1b072b63a59272d5ea998e"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI.ini",
+      "bytes": 475,
+      "sha256": "3e177e1852cc861cc005c5e6e48037f04d85c0af6bd4988594f6cbb69775403c"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2/Drivers/OniFile.dll",
+      "bytes": 236032,
+      "sha256": "4844df076f0a008ae042560a0068d39f2af7a4536a7c3987a04bc75ecd6bac4e"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2/Drivers/OniFile.ini",
+      "bytes": 216,
+      "sha256": "768ec608fc73a058e146761283eed863b520d88df120039a7375b77090d646b3"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2/Drivers/OniFile.lib",
+      "bytes": 10940,
+      "sha256": "1d2540740afa6e0238cd26ff46aa7c9399fd0671a127cec9822ca991808d3d2c"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2/Drivers/orbbec.dll",
+      "bytes": 697856,
+      "sha256": "bd08e87378eba3342f892c5d9cf00af1dfbf674ef46cec3812ebec0d669d1245"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2/Drivers/orbbec.ini",
+      "bytes": 5475,
+      "sha256": "662f5863e394055f8da28397b54d5ef0d8f7cd63773cfe934b64d3ea81859cb7"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2/Drivers/orbbec.lib",
+      "bytes": 19648,
+      "sha256": "fda9127954fb6c92a248d3ac58c18f0b20e700168df1fbd611646f4cca194b69"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2.dll",
+      "bytes": 295936,
+      "sha256": "f2c0223812464aea333e7f6bd0be5e8e805a22f9826bc99a1a3aa0734e7844b7"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs/OpenNI2.lib",
+      "bytes": 15104,
+      "sha256": "4dbf842b186e422c5e17feece5ab2d7d82aa9624d6bc59b5c4c2b18422ebeac5"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/DepthUtils.lib",
+      "bytes": 166868,
+      "sha256": "8a405b11dc3e953b7558bef919dd0fc9651fa6dadef955901f2c98a34b5241bf"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/glut64.dll",
+      "bytes": 272896,
+      "sha256": "d36dd021fa7c43e85e13be0098e7d82caebc22adef52e6f75f14906395a64a5a"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/NiViewer.exe",
+      "bytes": 80896,
+      "sha256": "fa2109cd9d17f91444f0a824a38901afda8662578a3e73e2ca19679d7c13c40e"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI.ini",
+      "bytes": 475,
+      "sha256": "3e177e1852cc861cc005c5e6e48037f04d85c0af6bd4988594f6cbb69775403c"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2/Drivers/OniFile.dll",
+      "bytes": 236032,
+      "sha256": "4844df076f0a008ae042560a0068d39f2af7a4536a7c3987a04bc75ecd6bac4e"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2/Drivers/OniFile.ini",
+      "bytes": 216,
+      "sha256": "768ec608fc73a058e146761283eed863b520d88df120039a7375b77090d646b3"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2/Drivers/OniFile.lib",
+      "bytes": 10940,
+      "sha256": "1d2540740afa6e0238cd26ff46aa7c9399fd0671a127cec9822ca991808d3d2c"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2/Drivers/orbbec.dll",
+      "bytes": 697856,
+      "sha256": "bd08e87378eba3342f892c5d9cf00af1dfbf674ef46cec3812ebec0d669d1245"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2/Drivers/orbbec.ini",
+      "bytes": 5475,
+      "sha256": "662f5863e394055f8da28397b54d5ef0d8f7cd63773cfe934b64d3ea81859cb7"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2/Drivers/orbbec.lib",
+      "bytes": 19648,
+      "sha256": "fda9127954fb6c92a248d3ac58c18f0b20e700168df1fbd611646f4cca194b69"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2.dll",
+      "bytes": 295936,
+      "sha256": "f2c0223812464aea333e7f6bd0be5e8e805a22f9826bc99a1a3aa0734e7844b7"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/OpenNI2.lib",
+      "bytes": 15104,
+      "sha256": "4dbf842b186e422c5e17feece5ab2d7d82aa9624d6bc59b5c4c2b18422ebeac5"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/PS1080Console.exe",
+      "bytes": 186880,
+      "sha256": "323abdc7fdead6b0bd94ef5533a10038dd1858a1574a8d7d3364be49bcf47a04"
+    },
+    {
+      "path": "third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/tools/NiViewer/XnLib.lib",
+      "bytes": 7656472,
+      "sha256": "2691a45a3835d052b0e3b34699a9a055cf65ac201417954feceba8cc383ec73b"
+    }
+  ]
+}

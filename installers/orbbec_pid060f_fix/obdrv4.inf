@@ -1,0 +1,306 @@
+; ================= Version section ===================
+
+[Version]
+Signature="$WINDOWS NT$"
+Class=Orbbec
+ClassGuid={07B55A11-9E3D-4584-B13B-4DBF3DA3ADD6}
+Provider=%OB%
+DriverVer=11/24/2023,4.3.0.22
+CatalogFile=obdrv4-test.cat
+
+; ================= Class section =====================
+
+[ClassInstall32]
+Addreg=OrbbecClassReg     
+
+[OrbbecClassReg]
+HKR,,,0,%ClassName%
+HKR,,Icon,,"-20"
+
+; ================= Device section =====================
+
+[DestinationDirs]
+DefaultDestDir = 12 ; Driver Dir
+
+[Manufacturer]
+%MfgName%=Orbbec,NTx86,NTamd64
+
+[Orbbec.NTx86]
+%USB\VID_2BC5&PID_0400.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0400
+%USB\VID_2BC5&PID_0401.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0401&MI_00
+%USB\VID_2BC5&PID_0402.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0402&MI_00
+%USB\VID_2BC5&PID_0403.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0403&MI_00
+%USB\VID_2BC5&PID_0404.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0404
+%USB\VID_2BC5&PID_0407.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0407
+%USB\VID_2BC5&PID_0408.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0408
+%USB\VID_2BC5&PID_0409.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0409&MI_00
+%USB\VID_2BC5&PID_040A.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040A&MI_00
+%USB\VID_2BC5&PID_040B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040B&MI_00
+%USB\VID_2BC5&PID_040C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040C&MI_00
+%USB\VID_2BC5&PID_040D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040D
+%USB\VID_2BC5&PID_0604.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0604&MI_02																					 
+%USB\VID_2BC5&PID_0605.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0605																	
+%USB\VID_2BC5&PID_0606.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0606
+%USB\VID_2BC5&PID_0607.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0607
+%USB\VID_2BC5&PID_0608.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0608
+%USB\VID_2BC5&PID_0609.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0609
+%USB\VID_2BC5&PID_060A.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060A
+%USB\VID_2BC5&PID_060B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060B
+%USB\VID_2BC5&PID_060C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060C
+%USB\VID_2BC5&PID_060D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060D
+%USB\VID_2BC5&PID_060E.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060E
+%USB\VID_2BC5&PID_060F.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060F&MI_00
+%USB\VID_2BC5&PID_060F.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060F
+%USB\VID_2BC5&PID_0610.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0610
+%USB\VID_2BC5&PID_0611.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0611
+%USB\VID_2BC5&PID_0612.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0612
+%USB\VID_2BC5&PID_0613.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0613
+%USB\VID_2BC5&PID_0614.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0614
+%USB\VID_2BC5&PID_0615.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0615
+%USB\VID_2BC5&PID_0616.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0616
+%USB\VID_2BC5&PID_0617.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0617
+%USB\VID_2BC5&PID_0618.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0618
+%USB\VID_2BC5&PID_0619.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0619&MI_02
+%USB\VID_2BC5&PID_061A.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061A
+%USB\VID_2BC5&PID_061B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061B
+%USB\VID_2BC5&PID_061C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061C
+%USB\VID_2BC5&PID_061D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061D&MI_02
+%USB\VID_2BC5&PID_061E.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061E
+%USB\VID_2BC5&PID_061F.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061F
+%USB\VID_2BC5&PID_0622.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0622
+%USB\VID_2BC5&PID_0623.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0623
+%USB\VID_2BC5&PID_0626.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0626&MI_02
+%USB\VID_2BC5&PID_0627.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0627&MI_02
+
+%USB\VID_2BC5&PID_062B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_062B
+%USB\VID_2BC5&PID_062C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_062C
+%USB\VID_2BC5&PID_062D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_062D&MI_02
+%USB\VID_2BC5&PID_0634.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0634
+
+%USB\VID_2BC5&PID_0632.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0632
+%USB\VID_2bc5&PID_0601.DeviceDesc%=obdrv4.Dev, USB\VID_2bc5&PID_0601&MI_00
+%USB\VID_2BC5&PID_0633.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0633
+%USB\VID_2BC5&PID_0639.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0639
+%USB\VID_2BC5&PID_063a.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_063a
+%USB\VID_2BC5&PID_0655.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0655
+%USB\VID_2BC5&PID_0656.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0656
+%USB\VID_2BC5&PID_0657.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0657
+%USB\VID_2BC5&PID_0658.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0658
+%USB\VID_2BC5&PID_0659.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0659
+%USB\VID_2BC5&PID_065a.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065a
+%USB\VID_2BC5&PID_065b.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065b
+%USB\VID_2BC5&PID_065c.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065c
+%USB\VID_2BC5&PID_065d.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065d
+%USB\VID_2BC5&PID_065e.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065e
+%USB\VID_2BC5&PID_065f.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065f
+%USB\VID_2BC5&PID_0698.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0698
+%USB\VID_2BC5&PID_0699.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0699
+%USB\VID_2BC5&PID_069a.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_069a
+%USB\VID_2BC5&PID_069e.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_069e
+%USB\VID_2BC5&PID_069f.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_069f
+%USB\VID_2BC5&PID_06a0.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06a0
+%USB\VID_2BC5&PID_06a6.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06a6
+%USB\VID_2BC5&PID_06a7.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06a7
+%USB\VID_2BC5&PID_06aa.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06aa
+%USB\VID_2BC5&PID_06ab.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06ab
+
+[Orbbec.NTamd64]
+%USB\VID_2BC5&PID_0400.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0400
+%USB\VID_2BC5&PID_0401.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0401&MI_00
+%USB\VID_2BC5&PID_0402.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0402&MI_00
+%USB\VID_2BC5&PID_0403.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0403&MI_00
+%USB\VID_2BC5&PID_0404.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0404
+%USB\VID_2BC5&PID_0407.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0407
+%USB\VID_2BC5&PID_0408.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0408
+
+%USB\VID_2BC5&PID_0409.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0409&MI_00
+%USB\VID_2BC5&PID_040A.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040A&MI_00
+%USB\VID_2BC5&PID_040B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040B&MI_00
+%USB\VID_2BC5&PID_040C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040C&MI_00
+%USB\VID_2BC5&PID_040D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_040D
+%USB\VID_2BC5&PID_0604.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0604&MI_02
+%USB\VID_2BC5&PID_0605.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0605																	
+%USB\VID_2BC5&PID_0606.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0606
+%USB\VID_2BC5&PID_0607.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0607
+%USB\VID_2BC5&PID_0608.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0608																					 
+%USB\VID_2BC5&PID_0609.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0609
+%USB\VID_2BC5&PID_060A.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060A
+%USB\VID_2BC5&PID_060B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060B
+%USB\VID_2BC5&PID_060C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060C	
+%USB\VID_2BC5&PID_060D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060D
+%USB\VID_2BC5&PID_060E.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060E
+%USB\VID_2BC5&PID_060F.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060F&MI_00
+%USB\VID_2BC5&PID_060F.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060F
+%USB\VID_2BC5&PID_0610.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0610
+%USB\VID_2BC5&PID_0611.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0611																
+%USB\VID_2BC5&PID_0612.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0612
+%USB\VID_2BC5&PID_0613.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0613
+%USB\VID_2BC5&PID_0614.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0614
+%USB\VID_2BC5&PID_0615.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0615
+%USB\VID_2BC5&PID_0616.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0616
+%USB\VID_2BC5&PID_0617.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0617
+%USB\VID_2BC5&PID_0618.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0618
+%USB\VID_2BC5&PID_0619.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0619&MI_02
+%USB\VID_2BC5&PID_061A.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061A
+%USB\VID_2BC5&PID_061B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061B
+%USB\VID_2BC5&PID_061C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061C
+%USB\VID_2BC5&PID_061D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061D&MI_02
+%USB\VID_2BC5&PID_061E.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061E
+%USB\VID_2BC5&PID_061F.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_061F
+%USB\VID_2BC5&PID_0622.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0622
+%USB\VID_2BC5&PID_0623.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0623
+%USB\VID_2BC5&PID_0626.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0626&MI_02
+%USB\VID_2BC5&PID_0627.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0627&MI_02
+
+%USB\VID_2BC5&PID_062B.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_062B
+%USB\VID_2BC5&PID_062C.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_062C
+%USB\VID_2BC5&PID_062D.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_062D&MI_02
+%USB\VID_2BC5&PID_0634.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0634
+
+%USB\VID_2BC5&PID_0632.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0632
+%USB\VID_2bc5&PID_0601.DeviceDesc%=obdrv4.Dev, USB\VID_2bc5&PID_0601&MI_00
+%USB\VID_2BC5&PID_0633.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0633
+%USB\VID_2BC5&PID_0639.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0639
+%USB\VID_2BC5&PID_063a.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_063a
+%USB\VID_2BC5&PID_0655.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0655
+%USB\VID_2BC5&PID_0656.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0656
+%USB\VID_2BC5&PID_0657.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0657
+%USB\VID_2BC5&PID_0658.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0658
+%USB\VID_2BC5&PID_0659.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0659
+%USB\VID_2BC5&PID_065a.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065a
+%USB\VID_2BC5&PID_065b.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065b
+%USB\VID_2BC5&PID_065c.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065c
+%USB\VID_2BC5&PID_065d.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065d
+%USB\VID_2BC5&PID_065e.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065e
+%USB\VID_2BC5&PID_065f.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_065f
+%USB\VID_2BC5&PID_0698.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0698
+%USB\VID_2BC5&PID_0699.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_0699
+%USB\VID_2BC5&PID_069a.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_069a
+%USB\VID_2BC5&PID_069e.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_069e
+%USB\VID_2BC5&PID_069f.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_069f
+%USB\VID_2BC5&PID_06a0.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06a0
+%USB\VID_2BC5&PID_06a6.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06a6
+%USB\VID_2BC5&PID_06a7.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06a7
+%USB\VID_2BC5&PID_06aa.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06aa
+%USB\VID_2BC5&PID_06ab.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_06ab
+
+[obdrv4.Dev.NT]
+CopyFiles=obdrv4.Files.Ext
+
+[obdrv4.Dev.NT.Services]
+Addservice = obdrv4, 0x00000002, obdrv4.AddService
+
+[obdrv4.AddService]
+DisplayName    = %obdrv4.SvcDesc%
+ServiceType    = 1                  ; SERVICE_KERNEL_DRIVER
+StartType      = 3                  ; SERVICE_DEMAND_START
+ErrorControl   = 1                  ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %10%\System32\Drivers\obdrv4.sys
+AddReg         = obdrv4.AddReg
+LoadOrderGroup = Base
+
+[obdrv4.AddReg]
+HKR,"Parameters","MaximumTransferSize",0x10001,65536
+HKR,"Parameters","DebugLevel",0x10001,2
+HKR,"Parameters","RemovableIcon",0x10001,0
+
+[obdrv4.Files.Ext]
+obdrv4.sys
+
+				   
+		   
+
+[SourceDisksNames.x86]
+1=%Disk_Description%,,,\x86
+
+[SourceDisksNames.amd64]
+2=%Disk_Description%,,,\amd64
+
+[SourceDisksFiles.x86]
+obdrv4.sys = 1
+
+[SourceDisksFiles.amd64]
+obdrv4.sys = 2
+
+; ================= Strings section =====================
+
+[Strings]
+OB              = "Orbbec"
+MfgName         = "Orbbec Co., Ltd."
+Disk_Description= "Orbbec Sensor Device Driver Installation Disk"
+obdrv4.SvcDesc =  "Orbbec Sensor Device Driver Service"
+ClassName       = "Orbbec"
+USB\VID_2BC5&PID_0400.DeviceDesc="ORBBEC Depth Sensor BootLoader"
+USB\VID_2BC5&PID_0401.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0402.DeviceDesc="ORBBEC Close Depth Sensor"
+USB\VID_2BC5&PID_0403.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0404.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0407.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0408.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0409.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_040A.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_040B.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_040C.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_040D.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2bc5&PID_0601.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0604.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0605.DeviceDesc="ORBBEC Depth Sensor"														
+USB\VID_2BC5&PID_0606.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0607.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0608.DeviceDesc="ORBBEC Depth Sensor"																				 
+USB\VID_2BC5&PID_0609.DeviceDesc="ORBBEC Depth Sensor"		
+USB\VID_2BC5&PID_060A.DeviceDesc="ORBBEC Depth Sensor"		
+USB\VID_2BC5&PID_060B.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_060C.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_060D.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_060E.DeviceDesc="ORBBEC Depth Sensor"		
+USB\VID_2BC5&PID_060F.DeviceDesc="ORBBEC Depth Sensor"		
+USB\VID_2BC5&PID_0610.DeviceDesc="ORBBEC Depth Sensor"		
+USB\VID_2BC5&PID_0611.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0612.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0613.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0614.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0615.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0616.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0617.DeviceDesc="ORBBEC Depth Sensor"	
+USB\VID_2BC5&PID_0618.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0619.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_061A.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_061B.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_061C.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_061D.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_061E.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_061F.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_062B.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_062C.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_062D.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0622.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0623.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0626.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0627.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0632.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0633.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0634.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0639.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_063a.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0655.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0656.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0657.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0658.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0659.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_065a.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_065b.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_065c.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_065d.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_065e.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_065f.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0698.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_0699.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_069a.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_069e.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_069f.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_06a0.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_06a6.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_06a7.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_06aa.DeviceDesc="ORBBEC Depth Sensor"
+USB\VID_2BC5&PID_06ab.DeviceDesc="ORBBEC Depth Sensor"

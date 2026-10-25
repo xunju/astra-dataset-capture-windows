@@ -1,0 +1,358 @@
+下面这段可以直接复制到新会话：
+
+---
+
+请接着排查 Orbbec Astra Pro Plus 深度相机在 Windows 11 上无法识别的问题。此前已经进行了以下工作，请先核实已有文件和设备状态，避免重复下载、反复卸载或直接修改固件。
+
+### 1. 项目与目标
+
+项目是 Astra Pro Plus 的 RGB＋深度数据集采集工具：
+
+```text
+E:\临时文件夹\astra_dataset_capture
+```
+
+实际代码曾位于嵌套目录，请检查：
+
+```text
+E:\临时文件夹\astra_dataset_capture\astra_dataset_capture
+```
+
+主要文件：
+
+```text
+capture_dataset.py
+capture_gui.py
+requirements.txt
+config.yaml
+setup_openni_windows.bat
+open_niviewer_windows.bat
+check_camera_windows.bat
+list_rgb_devices_windows.bat
+```
+
+RGB 使用 OpenCV，深度使用 OpenNI2。目标是让 Windows 11 正常采集 RGB 和深度图。用户希望下载、解压和 Python 环境尽量放在非 C 盘；Windows 驱动仓库本身仍由系统管理。
+
+### 2. 已完成的软件配置
+
+Conda 环境：
+
+```text
+D:\Python\envs\astra_capture
+Python 3.10.20
+```
+
+此前已安装：
+
+```text
+opencv-python 5.0.0.93
+numpy 2.2.6
+PyYAML 6.0.3
+openni 2.3.0
+Pillow 12.3.0
+```
+
+项目自带的 OpenNI2 包：
+
+```text
+OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows.zip
+```
+
+已解压到 `third_party/OpenNI2/`，`config.yaml` 的运行库路径已配置到对应的：
+
+```text
+Win64-Release/sdk/libs
+```
+
+`open_niviewer_windows.bat` 已修改为启动 Win64 NiViewer，并保留终端显示错误，避免双击后一闪而过。
+
+RGB 检查曾成功读取到：
+
+```text
+(1080, 1920, 3)
+```
+
+但电脑也有内置摄像头，OpenCV 索引会随插拔变化，不能仅凭索引 0 或成功读图就确认是 Astra RGB，需要重新核对。
+
+### 3. 核心故障与实测证据
+
+NiViewer 报错：
+
+```text
+openDevice failed:
+DeviceOpen using default: no devices found
+```
+
+OpenNI Python 返回 `ONI_STATUS_NO_DEVICE`。
+
+此前检测到的设备：
+
+RGB：
+
+```text
+USB\VID_2BC5&PID_050F&MI_00
+```
+
+使用 Windows 自带的：
+
+```text
+usbvideo.inf
+```
+
+RGB 可以工作。
+
+深度：
+
+```text
+USB\VID_2BC5&PID_060F
+```
+
+设备状态：
+
+```text
+Class: Unknown
+Problem Code: 28
+ProblemStatus: 0xC0000490
+```
+
+此前最后记录的深度设备实例之一：
+
+```text
+USB\VID_2BC5&PID_060F\6&d3c0d07&2&1
+```
+
+换过几台相机，也重新插拔、重启过；深度节点仍出现不带 `&MI_00` 的 ID。实例路径曾变化，说明并非只看到旧缓存。
+
+### 4. “裸 ID”与目前结论的边界
+
+会话中把：
+
+```text
+USB\VID_2BC5&PID_060F
+```
+
+简称为“裸 ID”，只是表示它没有：
+
+```text
+&MI_00
+```
+
+检查过的 Orbbec `obdrv4.inf` 版本包括：
+
+```text
+4.3.0.4
+4.3.0.17
+4.3.0.20
+4.3.0.22
+```
+
+这些检查结果都包含：
+
+```text
+USB\VID_2BC5&PID_060F&MI_00
+```
+
+未发现支持裸 `USB\VID_2BC5&PID_060F` 的匹配项。
+
+因此已有证据支持：当前深度设备没有匹配并加载 Orbbec 底层驱动，导致上层 SDK 找不到设备。
+
+但不要把“没有 MI_00”直接断言为固件损坏。Windows USB 设备的父节点本来就可以使用不带 MI 的 ID；`MI_00` 是 Windows 根据接口描述符生成的接口子节点标识。还需要检查设备树、完整硬件 ID、兼容 ID、USB 描述符，以及 `usbccgp` 是否应当加载、是否生成子接口节点。
+
+此前对“为什么只显示裸 ID”的具体原因尚未证实。固件模式、设备描述符、复合设备枚举、型号差异等都只是候选原因。
+
+### 5. 已下载和测试的官方文件
+
+官方 OrbbecSDK 仓库：
+
+https://github.com/orbbec/OrbbecSDK
+
+Release：
+
+https://github.com/orbbec/OrbbecSDK/releases
+
+官方环境配置说明：
+
+https://orbbec.github.io/OrbbecSDK/doc/tutorial/English/Environment_Configuration.html
+
+曾使用官方驱动下载地址：
+
+https://dl.orbbec3d.com/dist/drivers/win32/astra-win32-driver-4.3.0.22.zip
+
+下载、检查过 `4.3.0.17`、`4.3.0.20`、`4.3.0.22` 等驱动材料，均尽量保存在 E 盘项目附近。
+
+官方驱动：
+
+```text
+SensorDriver_V4.3.0.22.exe
+```
+
+此前验证其 Orbbec 数字签名有效，SHA256：
+
+```text
+45EAC15BCA9428A944258B784443D96A23368ED56BFBA346EFF3536E8C94E146
+```
+
+还测试过：
+
+```text
+OrbbecSDK_C_C++_v1.10.27_20250925_0549823cb_win_x64_release.zip
+```
+
+SHA256：
+
+```text
+E50E83AE8854A2F6A5B90F751B4BFB2ACE2FF57ED5207E8107DE7D475D6B292D
+```
+
+运行其 `HelloOrbbec.exe` 输出：
+
+```text
+Current found device(s): (0)
+Device not found!
+```
+
+官方文档将 Astra Pro Plus 列为需要专用驱动的旧 OpenNI 协议设备；此前核实它应使用 OrbbecSDK v1，而不是 v2。更换 SDK/Viewer Release 不等于更换底层驱动，各 Release 可能附带相同的 SensorDriver。
+
+### 6. 朋友提供的可工作 Viewer 包
+
+朋友在 Windows 11 上能采集 RGB 和深度，提供：
+
+```text
+E:\临时文件夹\OrbbecViewer_v1.10.22_202504101719_win_x64_release.zip
+```
+
+此前已解压到项目附近：
+
+```text
+OrbbecViewer_v1.10.22_win_x64
+```
+
+包内包括：
+
+```text
+OrbbecViewer.exe
+USBDownloadTool.exe
+driver\SensorDriver_V4.3.0.22.exe
+```
+
+朋友包内驱动与我们下载的官方 `4.3.0.22` 哈希完全一致。
+
+包内旧日志记录了朋友电脑成功保存：
+
+```text
+Color.png
+Depth.png
+Depth.raw
+元数据 CSV
+```
+
+这些是朋友电脑留下的日志，不能当成本机成功证据。
+
+该 Viewer 在本机未能识别深度；曾出现后台挂起或退出、没有新增有效日志的情况。有一次运行后 Astra USB 节点消失，需要结束进程并重新插拔。
+
+### 7. 驱动清理与重新安装历史
+
+按用户要求曾删除：
+
+```text
+oem49.inf：Orbbec 4.3.0.22
+oem10.inf：Orbbec 4.3.0.4
+```
+
+还删除过遗留服务：
+
+```text
+obdrv4
+```
+
+随后按用户要求安装朋友包内的驱动。安装器返回 0，但当时未成功解决绑定。
+
+后来使用此前导出的原始签名驱动包：
+
+```text
+orbbec_driver_export\obdrv4.inf
+```
+
+通过管理员 `pnputil` 加入驱动仓库。
+
+此前最后确认的已安装包为：
+
+```text
+Published Name: oem10.inf
+Original Name: obdrv4.inf
+Version: 4.3.0.22
+Signer: Microsoft Windows Hardware Compatibility Publisher
+```
+
+注意 `oemXX.inf` 编号会变化，请重新查询。虽然驱动包已进入仓库，深度设备仍是 Unknown／代码 28，没有成功绑定。
+
+### 8. 修改 INF 的实验未安装
+
+存在离线测试目录：
+
+```text
+orbbec_driver_pid060f_test
+```
+
+曾在复制的 INF 的 x86、amd64 匹配段加入裸 PID。
+
+该修改版没有安装。修改 INF 会让原 CAT 不再覆盖修改后的驱动包；此前未完成重新签名，也未启用测试模式。用户后来说明想继续的是 Python/OpenNI/相机检查流程，不是改签名流程。
+
+不要未经明确指示就关闭 Secure Boot、启用测试签名、刷固件或运行下载工具。
+
+### 9. 为什么 RGB 能用而深度不能用
+
+已观察到 RGB 是 `PID_050F`，使用 Windows UVC 驱动；深度是 `PID_060F`，需要专用驱动。两者可以独立成功或失败。
+
+另外，普通 RGB 读图成功时要排除读到电脑内置摄像头的可能。
+
+### 10. 接下来最有价值的对照：朋友电脑
+
+此前已建议朋友插入相机后在 PowerShell 运行：
+
+```powershell
+Get-PnpDevice -PresentOnly |
+    Where-Object {
+        $_.InstanceId -match "VID_2BC5" -or
+        $_.FriendlyName -match "Orbbec|Astra"
+    } |
+    Format-Table Status,Class,FriendlyName,InstanceId -AutoSize
+```
+
+以及：
+
+```powershell
+pnputil /enum-devices /problem
+```
+
+```powershell
+pnputil /enum-devices /connected /class Orbbec /drivers
+```
+
+注意：最后一条只筛选 Orbbec 类，若朋友实际使用其他设备类，可能漏掉设备，应该以完整设备属性查询补充。
+
+重点获取朋友电脑正常工作时深度节点的：
+
+- 完整硬件 ID、兼容 ID和实例 ID；
+- 父节点、子节点及服务；
+- 实际绑定的驱动 INF、版本和提供商；
+- 是否也是裸 `PID_060F`。
+
+得到实际 `oemXX.inf` 后，可以在朋友电脑管理员终端导出，例如：
+
+```powershell
+New-Item -ItemType Directory -Force D:\OrbbecDriverBackup
+pnputil /export-driver oemXX.inf D:\OrbbecDriverBackup
+```
+
+`oemXX.inf` 要替换为实际绑定的编号。导出后检查 INF、CAT、SYS 和签名，不能仅复制 Viewer。
+
+如果条件允许，用同一台相机、同一根线在朋友电脑与本机对照，才能区分相机差异与电脑枚举差异。
+
+### 11. 最近尚未解决的问题
+
+用户最后问：“为什么硬件只会上报裸 PID_060F？”
+
+需要结合 Microsoft USB 枚举机制和本机设备树继续核实。之前会话把硬件 ID 不匹配视作主要故障点，但尚未确定为什么没有对应接口节点；不要将猜测重复表述为已经证实的固件问题。
+
+---

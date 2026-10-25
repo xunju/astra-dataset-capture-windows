@@ -1,0 +1,218 @@
+下面的内容可以直接放进新会话：
+我正在 Windows 电脑上排查 Orbbec/Astra 深度相机驱动问题。请继承以下上下文，继续检查实际状态。
+- 项目工作区：E:\临时文件夹\astra_dataset_capture
+- 实际项目文件位于：E:\临时文件夹\astra_dataset_capture\astra_dataset_capture
+- 彩色相机硬件 ID：USB\VID_2BC5&PID_050F&MI_00
+- 深度传感器硬件 ID：USB\VID_2BC5&PID_060F
+- 深度传感器设备实例 ID：USB\VID_2BC5&PID_060F\6&d3c0d07&2&1
+彩色相机使用 Windows 通用驱动 usbvideo.inf，状态为 Started，正常。
+深度传感器显示为 ORBBEC Depth Sensor，状态为 Problem，Class 和 Manufacturer 都是 Unknown，错误信息：
+- Code 28（CM_PROB_FAILED_INSTALL）
+- Problem Status：0xC0000490
+Windows 驱动仓库里存在 Orbbec 驱动包，并不代表它已成功绑定到深度传感器。
+1. 最初检查发现已安装驱动包：
+   - Published Name：oem10.inf
+   - Original Name：obdrv4.inf
+   - Provider：Orbbec
+   - 版本：4.3.0.22
+   - 日期：2023-11-24
+   - 签名：Microsoft Windows Hardware Compatibility Publisher
+   - 但深度传感器仍为 Code 28。
+2. 按我的要求卸载该驱动。
+   - 首次执行 pnputil /delete-driver oem10.inf /uninstall /force，卸载成功，但删除驱动仓库包时提示 Access is denied。
+   - 随后通过 UAC 提升权限运行删除命令。
+   - 再次检查确认驱动仓库中已没有 Orbbec 驱动包。
+   - 彩色相机仍正常，深度传感器仍为 Code 28。
+3. 我提供了一张 Orbbec 文档截图，内容是通过 obsensor_metadata_win10.ps1 -op install_all 注册 Windows UVC 元数据。
+   - 之前的判断：这个脚本处理设备时间戳/帧元数据，不能修复当前深度驱动未安装或未绑定的 Code 28。
+   - 没有执行该脚本，也没有修改 PowerShell 执行策略。
+4. 按我的要求删除旧 Release，重新部署官方 v1.10.22。
+   - 删除了项目目录下的 SDK v1.10.27 解压目录和对应 ZIP。
+   - 删除了已有的 Viewer v1.10.22 解压目录，重新下载部署。
+   - 从官方 Release 下载了两个 Windows x64 包：
+     - OrbbecSDK_C_C++_v1.10.22_20250410_46139de6f_win_x64_release.zip
+     - OrbbecViewer_v1.10.22_202504101719_win_x64_release.zip
+   - 官方来源：https://github.com/orbbec/OrbbecSDK/releases/tag/v1.10.22
+   - Viewer 下载曾超时，随后断点续传成功，并核对完整文件大小。
+   - 两个包都已成功解压。
+   - 已确认 SDK 和 Viewer 内的 OrbbecSDK.dll 产品版本均为 1.10.22。
+5. 安装了 v1.10.22 Release 自带的官方驱动：
+   - 安装程序：SensorDriver_V4.3.0.22.exe
+   - 已检查 Authenticode 签名为 Valid，签署者为 Orbbec Inc.
+   - 通过管理员权限运行安装程序，参数为 /S，等待安装程序结束。
+   - 系统驱动仓库重新出现 oem10.inf / obdrv4.inf，版本为 4.3.0.22。
+   - 安装后、重启前，深度传感器仍显示 Code 28，因此尚未证明问题解决。
+SDK：
+E:\临时文件夹\astra_dataset_capture\astra_dataset_capture\OrbbecSDK_v1.10.22_win_x64\OrbbecSDK_v1.10.22
+Viewer：
+E:\临时文件夹\astra_dataset_capture\astra_dataset_capture\OrbbecViewer_v1.10.22_win_x64\OrbbecViewer_v1.10.22_202504101719_win_x64_release\OrbbecViewer.exe
+本次运行的驱动安装程序：
+E:\临时文件夹\astra_dataset_capture\astra_dataset_capture\OrbbecSDK_v1.10.22_win_x64\OrbbecSDK_v1.10.22\Driver\SensorDriver_V4.3.0.22.exe
+两个下载的 ZIP 均保留在实际项目目录下。
+没有删除采集代码、配置、OpenNI 或历史驱动备份。项目中还有：
+- third_party\OpenNI2
+- 官方驱动目录与 ZIP：4.3.0.17、4.3.0.20、4.3.0.22
+- orbbec_driver_export
+- orbbec_driver_old_export
+- orbbec_driver_pid060f_test
+- 项目根目录原有的 SensorDriver_V4.3.0.22.exe
+注意：orbbec_driver_pid060f_test 中的 INF 曾被修改过，本次没有用它安装，不要将其当作原始官方签名驱动。
+Windows 已安装程序列表曾出现 Orbbec 4.3.0.4 和 4.3.0.22 的驱动安装记录。这些记录不代表当前设备实际使用对应驱动。
+我此前表示，会在上述操作完成后重启电脑并重新拔插摄像头。之前会话没有确认我是否已完成这些动作，也没有重启后的检查结果。
+请先读取当前设备与驱动状态，重点确认：
+1. VID_2BC5&PID_060F 是否仍为 Code 28。
+2. 它是否已经绑定驱动，实际驱动名称和版本是什么。
+3. 如果正常，再验证 Viewer 能否识别设备、取得深度画面。
+4. 如果仍失败，检查官方 INF 是否包含该硬件 ID，以及 Windows 驱动安装日志中的失败原因，再决定修复方案。
+不要把 SDK 解压完成或驱动包进入仓库，当成深度相机已经恢复正常。不要自动重启电脑。以下内容可直接复制到新会话：
+我正在 Windows 上排查 Orbbec Astra Pro Plus 深度相机。请承接以下已完成的工作，继续解决“深度帧全部为 0”的问题。
+工作区：
+E:\临时文件夹\astra_dataset_capture
+实际项目目录：
+E:\临时文件夹\astra_dataset_capture\astra_dataset_capture
+项目用途与环境：
+- Python 采集 RGB 和深度图。
+- RGB 使用 OpenCV/UVC。
+- 深度使用 Orbbec OpenNI2。
+- 主要文件：capture_dataset.py、capture_gui.py、config.yaml。
+- OpenNI2 运行库：
+E:\临时文件夹\astra_dataset_capture\astra_dataset_capture\third_party\OpenNI2\OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows\Win64-Release\sdk\libs
+- 本机有 Windows SDK 10.0.26100.0，工具目录：
+C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64
+- 已找到 makecat.exe、signtool.exe，未找到 Inf2Cat.exe。
+- 当时注册表显示安全启动关闭：UEFISecureBootEnabled=0。
+最初问题：
+驱动安装向导显示成功，但另一个窗口显示：
+obdrv4.inf 已成功添加 oem10.inf 并安装在 0 设备上
+检查发现：
+1. RGB 设备正常：
+   - 实例：USB\VID_2BC5&PID_050F&MI_00\7&2913cc43&2&0000
+   - Windows 驱动：usbvideo.inf
+   - 状态：Started。
+2. 深度设备未安装驱动：
+   - 实例：USB\VID_2BC5&PID_060F\6&d3c0d07&2&1
+   - 名称：ORBBEC Depth Sensor。
+   - 错误代码 28。
+   - 错误状态 0xC0000490，没有兼容的驱动。
+   - 实际硬件 ID：
+USB\VID_2BC5&PID_060F&REV_0001
+USB\VID_2BC5&PID_060F
+3. 已安装原厂驱动：
+   - Orbbec 4.3.0.22，日期 2023-11-24。
+   - 原始 INF：obdrv4.inf。
+   - 当时发布为 oem10.inf。
+   - 其 32/64 位设备列表仅声明：
+USB\VID_2BC5&PID_060F&MI_00
+   - 与设备实际报告的不带 &MI_00 的 ID 不匹配。
+   - 本地 4.3.0.17 INF 也存在同样限制。
+用户已明确授权尝试修改文件并完成驱动绑定。
+已完成的修改和安装：
+测试驱动目录：
+E:\临时文件夹\astra_dataset_capture\astra_dataset_capture\orbbec_driver_pid060f_test
+此目录里的 obdrv4.inf 已在 [Orbbec.NTx86] 和 [Orbbec.NTamd64] 中增加：
+```
+%USB\VID_2BC5&PID_060F.DeviceDesc%=obdrv4.Dev, USB\VID_2BC5&PID_060F
+```
+保留了原来的 &MI_00 条目。
+测试目录最初缺少驱动二进制文件，已从以下位置复制补齐：
+源：
+orbbec_driver_export\amd64\obdrv4.sys
+目标：
+orbbec_driver_pid060f_test\amd64\obdrv4.sys
+文件大小 61568 字节；没有修改 SYS 内容。
+修改 INF 后，原厂 CAT 校验失败。真正管理员安装日志明确报告：
+- 0xE000024B
+- Driver package INF file hash is not present in catalog file
+- Driver package appears to be tampered, and Code Integrity is enforced
+随后生成独立测试目录并签名：
+- INF 的 CatalogFile 已改成 obdrv4-test.cat。
+- 新增 obdrv4-test.cdf。
+- 使用 makecat.exe 生成 obdrv4-test.cat。
+- CAT 包含 INF 和 amd64\obdrv4.sys 的哈希。
+- 创建自签名代码签名证书：
+CN=Codex Orbbec PID060F Test Driver
+- 证书指纹：
+10FA59C07658357FF93A4214AE007AF00792862A
+- 有效期至 2028-07-13。
+- 公钥导出为：
+orbbec_driver_pid060f_test\Codex-Orbbec-Test.cer
+- 使用 signtool sign /fd SHA256 签名 CAT。
+- 将证书导入本机 Root 和 TrustedPublisher。
+- signtool verify /pa 已成功验证 CAT。
+权限经验：
+当时工具的“允许提权”并不自动获得 Windows 管理员令牌。
+直接执行 pnputil 返回“拒绝访问”，且没有新的 SetupAPI 日志。
+通过 PowerShell Start-Process -Verb RunAs -Wait -PassThru -WindowStyle Hidden，经用户点击 UAC 后才真正完成安装。
+当前会话权限可能不同，请重新核实，不要直接假设。
+驱动绑定最终成功：
+- 发布 INF：oem49.inf
+- 驱动服务：obdrv4
+- 版本：4.3.0.22
+- 匹配 ID：USB\VID_2BC5&PID_060F
+- 签名者：Codex Orbbec PID060F Test Driver
+- 类别：Orbbec
+- 状态：Started
+- ProblemCode：0
+- HasProblem：FALSE
+- IsRebootRequired：FALSE
+- 驱动状态：Best Ranked / Installed
+- pnputil /enum-devices /problem 显示没有异常设备。
+安全设置及清理：
+- 曾通过管理员执行 bcdedit /set testsigning on，但整个过程中没有重启。
+- 驱动在当时当前会话已成功安装并加载。
+- 最后已通过管理员执行 bcdedit /set testsigning off，退出码为 0。
+- 删除了 Cert:\CurrentUser\My\10FA59C07658357FF93A4214AE007AF00792862A，确认私钥所在证书条目不存在。
+- 本机 Root/TrustedPublisher 中保留公钥证书，供已安装驱动验证。
+- 临时 enable_test_signing.ps1 已删除。
+- 没有自动重启计算机。
+- 重启后能否持续加载该测试包尚未验证，不能保证。
+- signtool verify /kp amd64\obdrv4.sys 返回未链到 Microsoft 根证书；SYS 有 Orbbec 的 GlobalSign 时间戳签名。当前实际加载成功，但这不等于已通过全部内核签名政策验证。
+应用层测试：
+在项目目录运行：
+```arduino
+python capture_dataset.py --mode check --config config.yaml
+```
+输出：
+```csharp
+[check] RGB OK: shape=(1080, 1920, 3)
+[depth] OpenNI2 depth stream started
+[check] Depth OK: shape=(480, 640), dtype=uint16, valid_ratio=0.000
+```
+该工具调用最终显示退出码 1，但没有足够证据证明是“全零帧触发退出”；旧助手曾这样推断，不应直接当成结论。
+随后独立测试，仅初始化 DepthCamera，连续读取 60 帧：
+```python
+import numpy as np
+from capture_dataset import load_config, DepthCamera
+
+cfg = load_config("config.yaml")
+cam = DepthCamera(cfg)
+try:
+    cam.open()
+    for i in range(60):
+        depth, _ = cam.read()
+        valid = depth[depth > 0]
+        if i < 5 or (i + 1) % 10 == 0:
+            print(
+                f"frame={i+1} "
+                f"valid_ratio={valid.size/depth.size:.6f} "
+                f"min={int(valid.min()) if valid.size else None} "
+                f"max={int(valid.max()) if valid.size else None}",
+                flush=True,
+            )
+finally:
+    cam.release()
+```
+结果：
+- OpenNI2 深度流成功启动。
+- 连续 60 帧有效比例都为 0。
+- min/max 都为 None。
+- 此次测试正常退出，退出码 0。
+目前确定的结论：
+Windows 驱动绑定问题已经解决，OpenNI2 可以打开设备、启动深度流并接收帧，但帧内容全部为 0，尚未恢复有效测距。
+尚未确定的原因：
+- 驱动/SDK 与设备固件协议是否兼容。
+- 深度发射器是否开启或工作。
+- 测量距离、遮挡、场景是否影响输出。
+- 深度模组或供电是否异常。
+这些只是待排查方向，不能据此认定固件不兼容或硬件损坏。
+建议新会话先重新核验当前设备状态及重启情况，再针对全零深度帧检查设备型号/固件版本、OpenNI2 日志、支持的视频模式、IR 输出、激光/深度开关和实际场景。刷固件前必须确认准确型号和固件兼容性。

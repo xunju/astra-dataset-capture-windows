@@ -1,0 +1,291 @@
+下面这段可以直接复制到新会话：
+
+请基于以下上下文继续处理项目。
+
+项目位置与用途
+
+- 工作区：`E:\临时文件夹\astra_dataset_capture`
+- 实际代码目录：`E:\临时文件夹\astra_dataset_capture\astra_dataset_capture`
+- Windows + Python 项目，用 Orbbec Astra Pro Plus 采集 RGB 和深度数据。
+- RGB 通过 OpenCV/UVC；深度通过 Orbbec OpenNI2。
+- GUI 是项目自己用 Python tkinter 编写的，并非 Orbbec 官方软件。
+- 没有可用的 Git 仓库：外层有空 `.git` 目录，执行 Git 命令提示不是仓库。
+- 之前环境中 `rg` 无法运行，使用 PowerShell 检索文件。
+- 用户偏好直接完成修改，并以中文简洁说明。
+
+运行环境与入口
+
+之前确认安装了 Python 3.12.7，以及 opencv-python、numpy、PyYAML、openni、Pillow。
+
+主要入口：
+
+- `run_gui_windows.bat`：启动 GUI
+- `check_camera_windows.bat`：检查 RGB + Depth
+- `check_depth_driver_windows.bat`：检查 Windows 深度设备和驱动
+- `list_rgb_devices_windows.bat`：扫描 RGB 编号
+- `open_niviewer_windows.bat`：运行 Win64 NiViewer
+- `setup_openni_windows.bat`：配置 OpenNI2
+- `preview_windows.bat`：只预览
+- `run_capture_windows.bat`：命令行自动采集
+
+GUI 使用方法
+
+1. 设置输出目录、起始编号、数量、拍摄间隔。
+2. 保存配置。
+3. 点击“打开相机/预览”。
+4. 按 S 或点击“手动保存一组（S）”保存一组；也可以开始自动采集。
+5. RGB 相机编号、后端、分辨率和帧率修改后，需要关闭再重新打开相机。
+6. 曝光、增益等属性可以点击“应用参数”即时发送；点击“保存配置”才会写入 config.yaml。
+7. 属性为空/null，表示不主动设置，并不等于恢复出厂值。
+
+已实现的 GUI 修改
+
+文件：`capture_gui.py`
+
+- 绑定 `<KeyRelease-s>` 和 `<KeyRelease-S>` 到 `on_manual_save_shortcut`。
+- 松开 S 时保存，减少长按重复触发。
+- 输入框（tk.Entry、ttk.Entry、ttk.Spinbox）获得焦点时不触发快捷键，避免输入文件名时误拍；点击预览或空白处后再按 S。
+- 按钮改为“手动保存一组（S）”。
+- 左侧操作区下方添加提示：
+  “提示：看不到完整操作界面时，可调整显示器分辨率，以 1920×1440 为基准；手动保存按 S。”
+- GUI 后端选择增加 `msmf`，目前选项为 auto、msmf、dshow、v4l2。
+- 已通过 Python 语法检查。
+
+输出数据
+
+默认保存到 `dataset/`，每组：
+
+- `{index}_Color.jpg`
+- `{index}_Depth.png`：uint16 原始深度，配置为 depth_1_mm
+- `{index}_DepthVis.jpg`：伪彩色预览
+- `{index}_Info.json`：时间戳、相机参数、有效深度比例等
+
+读取深度必须使用：
+`cv2.imread(path, cv2.IMREAD_UNCHANGED)`
+
+普通图片查看器显示 Depth.png 很黑并不代表损坏。默认禁止覆盖已有同名文件，继续拍摄应调整起始编号。
+
+项目清理已完成
+
+用户授权删除不必要部分，项目从约 783 MB 减至约 132 MB（后续恢复修复驱动包增加不到 1 MB）。
+
+保留：
+
+- 所有采集核心与 GUI 脚本、Windows 入口
+- `config.yaml`
+- `requirements.txt`
+- `dataset/` 中用户已拍摄的数据
+- `tools/`
+- OpenNI2 的 Win64-Release 运行库和 NiViewer
+- 官方 4.3.0.22 驱动安装程序和 OpenNI2 压缩包，集中到 `installers/`
+
+删除：
+
+- 旧版 4.3.0.17、4.3.0.20 驱动及重复解压目录/压缩包
+- 重复的官方 4.3.0.22 解压目录和压缩包
+- OrbbecSDK v1.10.22、OrbbecViewer v1.10.22 及其 ZIP
+- 驱动导出/测试副本（之后重新导出当前有效的 PID060F 修复包，见下文）
+- OpenNI 大型 samples 目录和 Win32-Release
+- run_capture.sh、生成的缓存
+
+`setup_openni_windows.py` 已修改：
+
+- 优先从 `installers/` 找 OpenNI ZIP，也兼容旧位置。
+- 仅解压 ZIP 中的 `/Win64-Release/`，不再解压 Win32 和大型 samples。
+- 找到运行库并写入 config.yaml。
+
+OpenNI2 路径
+
+当前配置中的绝对路径：
+
+`E:/临时文件夹/astra_dataset_capture/astra_dataset_capture/third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs`
+
+该目录必须存在：
+
+- `OpenNI2.dll`
+- `OpenNI2/Drivers/orbbec.dll`
+
+安装文件：
+
+- `installers/SensorDriver_V4.3.0.22.exe`
+- `installers/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows.zip`
+
+深度驱动问题与已验证修复
+
+本机设备：
+
+- RGB：`USB\VID_2BC5&PID_050F&MI_00`，名称 USB Camera，微软 usbvideo.inf
+- 深度：`USB\VID_2BC5&PID_060F`，没有 MI_00 后缀
+
+关键根因：
+
+官方 4.3.0.22 的 obdrv4.inf 对 PID060F 只匹配：
+`USB\VID_2BC5&PID_060F&MI_00`
+
+而本机枚举为：
+`USB\VID_2BC5&PID_060F`
+
+因此官方安装成功不代表驱动能绑定本机深度设备。
+
+此前的实际修复：
+
+- 在 INF 的 x86 和 amd64 设备列表中补充不带 MI_00 的 PID060F。
+- 重新生成目录文件并用自签测试证书签名。
+- 当前机器实际使用此修复驱动。
+- Windows 当前看到 ORBBEC Depth Sensor，Orbbec 类，Started。
+- 当前对应 `oem49.inf`，原始名 obdrv4.inf，版本 4.3.0.22。
+- OEM 编号在其他机器上不固定。
+- 签名者：`Codex Orbbec PID060F Test Driver`。
+- 官方驱动另有 `oem10.inf`，但不匹配裸 PID060F。
+
+有效修复包已经从当前机器重新导出到：
+
+`installers/orbbec_pid060f_fix/`
+
+包含：
+
+- `obdrv4.inf`
+- `obdrv4.sys`（61568 字节）
+- `obdrv4-test.cat`
+- `Codex-Orbbec-PID060F-Test-Driver.cer`
+
+证书指纹：
+`10FA59C07658357FF93A4214AE007AF00792862A`
+证书有效期约为 2026-07-13 至 2028-07-13。
+此前验证目录签名为 Valid。
+
+README 已写入管理员终端下的修复命令：
+
+```bat
+certutil -addstore Root installers\orbbec_pid060f_fix\Codex-Orbbec-PID060F-Test-Driver.cer
+certutil -addstore TrustedPublisher installers\orbbec_pid060f_fix\Codex-Orbbec-PID060F-Test-Driver.cer
+pnputil /add-driver installers\orbbec_pid060f_fix\obdrv4.inf /install
+```
+
+这次文档工作只导出驱动和公钥证书，没有再次执行安装或改动系统信任。
+
+README 明确说明这是测试签名包，只用于官方驱动无法匹配的裸 PID060F 设备。优先使用官方驱动；如果签名受系统策略阻止，不建议关闭安全启动或全局禁用签名检查，应寻求厂商正式驱动。
+
+深度数据仍有未解决状态
+
+此前检查：
+
+- Windows 驱动 Started，没有问题设备。
+- OpenNI2 深度流可以启动。
+- 读取为 640×480 uint16。
+- 但一次连续 30 帧测试的 best_valid_ratio 仍为 0.000（全零）。
+
+所以“Windows 驱动匹配问题已修复”和“深度图当前有效”必须区分，不要声称深度问题全部解决。
+
+用户 dataset 中较早 0～6 号深度文件约 1457 字节，较后 7、8 号深度文件明显更大，曾有非零数据迹象，但最后实时检查仍全零。尚未确认具体原因，不应推断为硬件损坏。
+
+README 给出的后续排查：关闭其他相机程序，重新插拔，USB 直连，合适距离和立体目标，等待预热，用 NiViewer 验证红外/深度，再区分传感器、红外、连接、固件问题。
+
+RGB 严重过曝问题与修复
+
+用户提供的图像几乎全白；截图统计平均灰度约 251，约 78.5% 像素灰度 >=250。
+
+用户授权直接调整，已实际连接相机测试。
+
+DirectShow 测试：
+
+- `auto_exposure=0.25` 设置返回 True，但读回 -1。
+- 曝光设置 -6 到 -12 均能读回所设数值。
+- 但实际图像完全不变：平均灰度约 204，约 55% 像素 >=250。
+- 这证明“返回成功/读回值变化”不能单独证明相机实际生效。
+
+切换 Windows MSMF 后：
+
+- 图像过曝明显改善。
+- 实测后端 MSMF，RGB 1920×1080。
+- 曝光请求更低值时仍读回 -6，未完全确定是范围限制还是驱动忽略；以前 README 表述为本机限制在 -6，后续应谨慎核实。
+- 自动曝光请求 1/0 都读回 0，自动模式行为没有可靠确认，因此最终选择固定曝光。
+- 最终正式配置验证：平均亮度 87，>=250 像素 2.5%，增益 0，曝光 -6。
+- 这些是当时场景测试值，不代表所有光照条件都最佳。
+
+已修改：
+
+`capture_dataset.py` 的 ColorCamera.open 增加：
+```python
+elif backend_name == "msmf":
+    backend = cv2.CAP_MSMF
+```
+
+当前 config.yaml 关键配置：
+
+```yaml
+color:
+  enabled: true
+  device_index: 0
+  backend: msmf
+  width: 1920
+  height: 1080
+  fps: 30
+  fourcc: MJPG
+  cv2_properties:
+    auto_exposure: 0.25
+    exposure: -6
+    brightness: 0
+    contrast: null
+    saturation: null
+    gain: 0
+    gamma: 100
+    sharpness: null
+    auto_wb: null
+    wb_temperature: null
+    focus: null
+  windows_prefer_dshow: false
+```
+
+当前 output.start_index 最后读取为 1，count 为 20，interval_seconds 为 10。应重新读配置确认最新值，用户可能通过 GUI 修改过。
+
+前述说明里曾泛用推荐 0.75/0.25 作为自动/手动曝光，但对本机驱动不是可靠通用映射，后续应以实测为准。
+
+关于自动调参
+
+项目当前提供 auto_exposure、auto_wb 属性，但没有独立的“一键自动调参并锁定”功能，也没有图像反馈自动曝光算法。
+
+亮度、对比度、饱和度、伽马、锐度通常为固定值；是否支持由驱动决定。深度曝光和红外功率目前未在 GUI 暴露。对焦实际支持情况未确认，之前读 focus=-1 且 set=False。
+
+README 已整体重写
+
+最前面依次介绍：
+
+- 解压 Release（没有配置真实下载网址）
+- 安装官方驱动
+- 区分 RGB/深度设备
+- PID060F 问题、修复包及命令
+- Python 依赖
+- OpenNI Win64 Release 配置
+- NiViewer 和联合检查
+- GUI 使用、S 快捷键、参数调整
+- 输出文件、命令行、项目结构
+- 常见故障和 MSMF 解决过曝
+
+最近一项工作：生成简单使用图
+
+用户请求“生成这个项目的简单使用图”。
+
+已调用内置图像生成工具，生成了一张中文 16:9 风格流程图，显示：
+
+1. 安装深度驱动
+2. 检查设备
+3. 配置 OpenNI2
+4. 启动 GUI
+5. 打开预览，MSMF / 曝光 -6 / 增益 0
+6. 按 S 手动保存或开始自动采集
+底部四类输出和 1920×1440 提示
+
+生成文件：
+
+`C:\Users\xc\.codex\generated_images\019f5b90-d0c0-7932-a0cd-62a91796c995\exec-34c005b5-93f4-4203-b59f-788e56ef44d0.png`
+
+图已经在会话中展示，但此前没有复制进项目，也没有加入 README，最后回复为空。
+
+该图有一个明显流程箭头问题：上排 1→2→3，3 向下直接连到下排 6；下排又是 4→5→6，造成主流程没有正确连接 3→4。如继续使用，应修正箭头或重绘，并补充 Python 依赖安装（图中省略）。用户仅要求简单使用图，未要求复杂安装细节全部入图。
+
+后续如处理图片：
+
+- 可复制最终图片到项目 `docs/` 等位置。
+- 如果修改现有生成图，遵循 imagegen 技能并先查看目标图。
+- 也可以用适合流程图的 SVG/代码方式制作准确版本，避免文字和箭头错误；按当前用户具体请求选择。

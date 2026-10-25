@@ -1,0 +1,67 @@
+output:
+  dir: dataset
+  start_index: 1
+  count: 20
+  index_width: 0
+  overwrite: false
+  save_depth_vis: true
+  save_info: true
+  filename:
+    color: '{index}_Color.jpg'
+    depth: '{index}_Depth.png'
+    depth_vis: '{index}_DepthVis.jpg'
+    info: '{index}_Info.json'
+capture:
+  interval_seconds: 10.0
+  capture_first_immediately: true
+  warmup_frames: 30
+  show_preview: true
+  preview_scale: 0.5
+  exit_key: q
+visualization:
+  enabled: true
+  window_name: Astra Dataset Capture
+  scale: 0.45
+  layout: horizontal
+  show_color: true
+  show_depth: true
+  show_overlay: false
+  show_status: true
+  show_depth_stats: true
+  show_center_depth: true
+  center_roi_size: 9
+  manual_save_key: s
+  pause_key: p
+color:
+  enabled: true
+  device_index: 0
+  backend: msmf
+  width: 1920
+  height: 1080
+  fps: 30
+  fourcc: MJPG
+  cv2_properties:
+    auto_exposure: 0.25
+    exposure: -6
+    brightness: 0
+    contrast: null
+    saturation: null
+    gain: 0
+    gamma: 100
+    sharpness: null
+    auto_wb: null
+    wb_temperature: null
+    focus: null
+  linux_v4l2_device: /dev/video0
+  linux_v4l2_controls: {}
+  windows_prefer_dshow: false
+depth:
+  enabled: true
+  openni2_redist: third_party/OpenNI2/OpenNI_2.3.0.86_202210111950_4c8f5aa4_beta6_windows/Win64-Release/sdk/libs
+  width: 640
+  height: 480
+  fps: 30
+  pixel_format: depth_1_mm
+depth_vis:
+  max_depth_mm: 3000
+  invalid_to_black: true
